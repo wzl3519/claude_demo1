@@ -748,15 +748,18 @@
 
         function startGame() {
             initAudio();
+
+            // 显式状态机：根据当前状态决定行为
             if (state.status === 'gameover' || state.status === 'idle') {
+                // 需要重新初始化游戏数据
                 initGame();
             }
-            if (state.status === 'paused' || state.status === 'idle') {
-                state.status = 'playing';
-                lastMoveTime = performance.now();
-                btnStart.textContent = '游戏中...';
-                btnPause.textContent = '暂停';
-            }
+            // 无论之前是 idle、gameover 还是 paused，统一进入 playing 状态
+            // initGame() 会将 status 设为 'idle'，此处显式覆盖为 'playing'
+            state.status = 'playing';
+            lastMoveTime = performance.now();
+            btnStart.textContent = '游戏中...';
+            btnPause.textContent = '暂停';
         }
 
         function togglePause() {
